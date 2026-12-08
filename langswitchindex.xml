@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url xml:id="UUID-4eeaea12-bcb5-994f-8cb3-64fce3c8fb79" xml:lang="en">
+    <loc>en/index-en.html</loc>
+    <lastmod>2026-11-12</lastmod>
+  </url>
+  <url xml:id="UUID-b9040fa2-89f0-bb4b-f890-ce9e5f90afec" xml:lang="en">
+    <loc>en/important-product-information.html</loc>
+    <lastmod>2026-11-12</lastmod>
+  </url>
+  <url xml:id="UUID-514fa30c-d0d9-760d-d737-bfdc3991d829" xml:lang="en">
+    <loc>en/stethoscope-power-panel.html</loc>
+    <lastmod>2026-11-17</lastmod>
+  </url>
+  <url xml:id="UUID-5f153318-6864-531a-0b3b-f6a1b7295458" xml:lang="en">
+    <loc>en/how-to-wear-the-stethoscope.html</loc>
+    <lastmod>2026-11-17</lastmod>
+  </url>
+  <url xml:id="UUID-feab35cc-f8e9-f11d-6199-f59fd8b1355b" xml:lang="en">
+    <loc>en/charging-the-stethoscope.html</loc>
+    <lastmod>2026-10-22</lastmod>
+  </url>
+  <url xml:id="UUID-0652468e-0b14-d90c-50bb-1c93b28cb2b2" xml:lang="en">
+    <loc>en/connecting-the-stethoscope.html</loc>
+    <lastmod>2026-11-11</lastmod>
+  </url>
+  <url xml:id="UUID-34779be3-5517-5368-ebd6-d7cfb50a2bbc" xml:lang="en">
+    <loc>en/resetting-the-stethoscope.html</loc>
+    <lastmod>2026-11-11</lastmod>
+  </url>
+  <url xml:id="UUID-275c778f-2488-ca7c-c88f-d795d77326d4" xml:lang="en">
+    <loc>en/cleaning-the-stethoscope.html</loc>
+    <lastmod>2026-11-05</lastmod>
+  </url>
+  <url xml:id="UUID-f6b90b79-9194-b3cd-81f3-259784482f9f" xml:lang="en">
+    <loc>en/regulatory-information.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url xml:id="UUID-adedbea9-dd28-9309-fcdd-3a5f94043ad1" xml:lang="en">
+    <loc>en/waste-handling.html</loc>
+    <lastmod>2026-11-17</lastmod>
+  </url>
+  <url xml:id="UUID-5a718724-a660-09da-1bbe-bfc92f484cb3" xml:lang="en">
+    <loc>en/warranty.html</loc>
+    <lastmod>2026-05-28</lastmod>
+  </url>
+  <url xml:id="UUID-7a08c56d-0d97-2849-dd65-335890f2d482" xml:lang="en">
+    <loc>en/specifications.html</loc>
+    <lastmod>2026-10-28</lastmod>
+  </url>
+  <url xml:id="UUID-6dbca4b9-300d-0ac3-2281-2bc88c06e4d1" xml:lang="en">
+    <loc>en/symbol-glossary.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+</urlset>

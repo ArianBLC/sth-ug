@@ -1,0 +1,23 @@
+/* LAB-534: this theme's primary colour, exposed as a custom property so
+   components that cannot be reached by the selectors below can still follow
+   the theme. Read by css/html5.pagefind.search.css, which styles the
+   search UI the help center renders itself from Pagefind's Search API.
+   -rgb carries the same colour as bare components, for rgba() tints. */
+:root {
+    --paligo-primary: #bf5f82;
+    --paligo-primary-rgb: 191, 95, 130;
+}
+
+.navbar .dropdown-menu li>a:focus, .navbar .dropdown-menu li>a:hover, .navbar.navbar-default .dropdown-menu li>a:focus, .navbar.navbar-default .dropdown-menu li>a:hover {
+    color: #fff;
+    background-color: #bf5f82;
+}
+
+.dropdown-menu li a:active, .dropdown-menu li a:focus, .dropdown-menu li a:hover {
+    background-color: #bf5f82;
+    color: #fff;
+}
+
+.portal-header-navbar.navbar .navbar-nav>li>a {
+    color: #bf5f82;
+}

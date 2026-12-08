@@ -1,0 +1,452 @@
+/*
+ * LAB-534: Paligo search UI.
+ *
+ * Styles the markup js/html5.pagefind.search.js renders from Pagefind's Search
+ * API - an ordinary component stylesheet: one class per rule, no !important
+ * (help center customers layer their own CSS on published output).
+ *
+ * The markup inherits the surrounding theme, which is mostly what we want - it
+ * picks up the page's font and colour and looks native - but it also means the
+ * help center's own list, heading and paragraph rules reach it. Section 2 below
+ * is the small reset that answers that; everything else is free to inherit.
+ *
+ * Brand colour: each themeN-colors.css declares --paligo-primary (and
+ * --paligo-primary-rgb, the same colour, for tints that need an alpha channel).
+ * We only read them, so the search UI follows whichever theme the customer
+ * picked. A customer who overrides --paligo-primary gets a matching search UI
+ * for free; one who overrides the bare colours instead (a { color: ... } and
+ * friends, which is what existing customisations do) has to name the search
+ * UI's own classes as well.
+ */
+
+/* ---------------------------------------------------------------------------
+   1. Tokens
+   ---------------------------------------------------------------------------
+   Scoped to the component rather than :root, which would share a namespace with
+   the theme's own variables and could collide with a customer's.
+--------------------------------------------------------------------------- */
+.paligo-search {
+    --paligo-search-primary: var(--paligo-primary, #1976d2);
+    --paligo-search-text: #333;
+    --paligo-search-muted: #6b7280;
+    --paligo-search-border: #e3e6ea;
+    --paligo-search-hover: #f7f9fc;
+    --paligo-search-radius: 4px;
+    --paligo-search-mark: rgba(var(--paligo-primary-rgb, 25, 118, 210), .14);
+    /* Tinted with the theme's own primary, so the arrow-key highlight reads as
+       a selection. */
+    --paligo-search-active: rgba(var(--paligo-primary-rgb, 25, 118, 210), .12);
+
+    color: var(--paligo-search-text);
+}
+
+/* ---------------------------------------------------------------------------
+   2. Local reset
+   ---------------------------------------------------------------------------
+   Only the properties the help center themes actually set on these elements:
+   bullets and indents on lists, and the generous vertical rhythm on headings
+   and paragraphs that content pages want and a result list does not.
+--------------------------------------------------------------------------- */
+.paligo-search ul,
+.paligo-search ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.paligo-search li {
+    margin: 0;
+}
+
+.paligo-search h2,
+.paligo-search h3,
+.paligo-search p {
+    margin: 0;
+    padding: 0;
+}
+
+/* The template renders its own "Search results" heading directly above the
+   mount, for the engines that do not produce one. Ours replaces it, because it
+   carries the result count. The class is set by the shim. */
+.paligo-search-host > h2 {
+    display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   3. Heading and result count
+--------------------------------------------------------------------------- */
+.paligo-search__status {
+    padding-bottom: 12px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--paligo-search-border);
+}
+
+.paligo-search__heading {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.paligo-search__count {
+    display: inline-block;
+    min-width: 22px;
+    padding: 1px 7px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--paligo-search-muted);
+    background: var(--paligo-search-hover);
+    border: 1px solid var(--paligo-search-border);
+    border-radius: 10px;
+}
+
+/* ---------------------------------------------------------------------------
+   4. Layout
+--------------------------------------------------------------------------- */
+.paligo-search__body {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    padding-top: 16px;
+}
+
+.paligo-search__main {
+    flex: 1 1 auto;
+    min-width: 0;   /* let long unbroken words shrink instead of forcing a scrollbar */
+}
+
+/* ---------------------------------------------------------------------------
+   5. Facets
+   ---------------------------------------------------------------------------
+   Collapsed by default, each group showing how many values are worth opening
+   it for. <details>/<summary> gives that behaviour, keyboard operation and the
+   right screen-reader semantics without any script.
+--------------------------------------------------------------------------- */
+.paligo-search__facets {
+    flex: 0 0 auto;
+    width: 264px;
+    padding: 4px 16px 8px;
+    background: #fff;
+    border: 1px solid var(--paligo-search-border);
+    border-radius: var(--paligo-search-radius);
+}
+
+/* Hidden by the shim when there is nothing to filter at all, so an empty card is
+   never left behind. */
+.paligo-search__facets[hidden] {
+    display: none;
+}
+
+.paligo-search__facet {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--paligo-search-border);
+}
+
+.paligo-search__facet:last-of-type {
+    border-bottom: 0;
+}
+
+.paligo-search__facet-name {
+    position: relative;
+    padding-right: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;   /* Firefox draws the marker via list-style */
+}
+
+/* Safari/Chrome draw it with this pseudo-element instead. */
+.paligo-search__facet-name::-webkit-details-marker {
+    display: none;
+}
+
+.paligo-search__facet-name:hover {
+    color: var(--paligo-search-primary);
+}
+
+/* A group the current search has no hits in anywhere. Dimmed, but still opens -
+   the reader can look inside and see the zeros for themselves. */
+.paligo-search__facet--empty > .paligo-search__facet-name {
+    color: var(--paligo-search-muted);
+}
+
+.paligo-search__facet-name:focus-visible {
+    outline: 2px solid var(--paligo-search-primary);
+    outline-offset: 2px;
+}
+
+/* Our own chevron, rotating to point down when the group is open. */
+.paligo-search__facet-name::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 2px;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-70%) rotate(-45deg);
+    transition: transform .15s ease-in-out;
+}
+
+.paligo-search__facet[open] > .paligo-search__facet-name::after {
+    transform: translateY(-30%) rotate(45deg);
+}
+
+.paligo-search__facet-count {
+    margin-left: 6px;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--paligo-search-muted);
+}
+
+.paligo-search__facet-count::before {
+    content: '(';
+}
+
+.paligo-search__facet-count::after {
+    content: ')';
+}
+
+/* Two of the taxonomy groups in a typical publication carry 50+ values, which
+   would push the results far below the fold when opened. Cap the open group and
+   let it scroll in place. */
+.paligo-search__facet-values {
+    max-height: 260px;
+    padding-top: 12px;
+    overflow-y: auto;
+}
+
+.paligo-search__facet-value {
+    padding: 3px 0;
+}
+
+.paligo-search__facet-label {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.paligo-search__facet-label:hover {
+    color: var(--paligo-search-primary);
+}
+
+.paligo-search__facet-input {
+    flex: 0 0 auto;
+    margin: 0;
+    accent-color: var(--paligo-search-primary);
+}
+
+.paligo-search__facet-text {
+    flex: 1 1 auto;
+}
+
+.paligo-search__facet-hits {
+    flex: 0 0 auto;
+    font-size: 11px;
+    color: var(--paligo-search-muted);
+}
+
+/* A value with no hits in the current search. It keeps its place in the list so
+   nothing moves, but reads and behaves as unavailable rather than as a checkbox
+   that does nothing when clicked. */
+.paligo-search__facet-value--empty .paligo-search__facet-label,
+.paligo-search__facet-value--empty .paligo-search__facet-label:hover {
+    color: var(--paligo-search-muted);
+    cursor: default;
+}
+
+.paligo-search__facet-value--empty .paligo-search__facet-input {
+    opacity: .5;
+    cursor: default;
+}
+
+/* ---------------------------------------------------------------------------
+   6. Results
+--------------------------------------------------------------------------- */
+.paligo-search__result {
+    padding: 14px 16px;
+    margin: 0 -16px;
+    border-radius: var(--paligo-search-radius);
+    transition: background-color .12s ease-in-out;
+}
+
+.paligo-search__result:hover {
+    background-color: var(--paligo-search-hover);
+}
+
+/* The result the arrow keys are on, which Enter opens. Two classes, so it
+   outranks the :hover rule above when the pointer rests on the same row. */
+.paligo-search__result.paligo-search__result--active {
+    background-color: var(--paligo-search-active);
+    box-shadow: inset 4px 0 0 0 var(--paligo-search-primary);
+}
+
+.paligo-search__result--active .paligo-search__result-title {
+    color: var(--paligo-search-primary);
+}
+
+.paligo-search__result--active .paligo-search__result-link {
+    text-decoration: underline;
+}
+
+/* The ancestor trail: which part of the documentation the hit belongs to, above
+   the title. */
+.paligo-search__result-path {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--paligo-search-muted);
+}
+
+.paligo-search__result-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-top: 1px;
+}
+
+.paligo-search__result-link {
+    color: var(--paligo-search-primary);
+    text-decoration: none;
+}
+
+.paligo-search__result:hover .paligo-search__result-link,
+.paligo-search__result-link:hover {
+    text-decoration: underline;
+}
+
+.paligo-search__result-link:focus-visible {
+    outline: 2px solid var(--paligo-search-primary);
+    outline-offset: 2px;
+}
+
+.paligo-search__result-excerpt {
+    margin-top: 3px;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* Pagefind wraps matched words in <mark>. The browser default is solid yellow,
+   which is jarring against a themed page; a soft tint of the brand colour
+   still picks the word out while leaving the text at full contrast. */
+.paligo-search mark {
+    padding: .1em .15em;
+    margin: 0 -.05em;
+    color: inherit;
+    font-weight: 700;
+    background-color: var(--paligo-search-mark);
+    border-radius: 2px;
+}
+
+/* Headings within a page that matched separately - see renderResult() in the
+   shim. */
+.paligo-search__result-subs {
+    margin-top: 5px;
+    padding-left: 18px;
+}
+
+.paligo-search__result-sub-link {
+    font-size: 13px;
+    color: var(--paligo-search-muted);
+}
+
+.paligo-search__result-sub-link:hover {
+    color: var(--paligo-search-primary);
+}
+
+.paligo-search__empty {
+    padding: 12px 0;
+    font-size: 14px;
+    color: var(--paligo-search-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   7. Show more
+--------------------------------------------------------------------------- */
+/* Hidden by the shim whenever the current result set has nothing left to page
+   in. The explicit rule is needed because the display below outranks the
+   [hidden] rule the help center's own normalize provides - same specificity,
+   later sheet. */
+.paligo-search__more[hidden] {
+    display: none;
+}
+
+.paligo-search__more {
+    display: block;
+    width: 100%;
+    height: 38px;
+    margin-top: 20px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--paligo-search-primary);
+    background: #fff;
+    border: 1px solid var(--paligo-search-border);
+    border-radius: var(--paligo-search-radius);
+    cursor: pointer;
+}
+
+.paligo-search__more:hover {
+    background: var(--paligo-search-hover);
+    border-color: var(--paligo-search-primary);
+}
+
+.paligo-search__more:focus-visible {
+    outline: 2px solid var(--paligo-search-primary);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   8. The portal results panel
+   ---------------------------------------------------------------------------
+   On the portal, results render into .portal-search-result, which theme1.css
+   styles as an overlay: position:absolute, inset:0, opaque background, sitting
+   on top of .portal-body-row so it hides the category cards while a search is
+   running.
+
+   Being absolutely positioned, it contributes nothing to its parent's height, so
+   the page stays as tall as the portal cards underneath and a long result list
+   or an expanded filter group runs off the bottom of the panel and over the
+   footer.
+
+   So the panel goes back into normal flow and the cards are hidden outright
+   rather than covered. Same visual outcome, except the container now grows with
+   the results and pushes the footer down. The shim marks the container while a
+   search is showing; the two blocks are scoped to that marker so nothing changes
+   when search is idle.
+
+   Scoped to the active language's container: the portal holds one
+   .portal-body-container per language, and only the one being searched is
+   marked.
+--------------------------------------------------------------------------- */
+.portal-body-container.paligo-search-open > .portal-body-row {
+    display: none;
+}
+
+.portal-body-container.paligo-search-open > .portal-search-result {
+    position: static;
+}
+
+/* ---------------------------------------------------------------------------
+   9. Narrow screens
+--------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+    .paligo-search__body {
+        display: block;
+    }
+
+    .paligo-search__facets {
+        width: auto;
+        margin-bottom: 16px;
+    }
+
+    .paligo-search__result {
+        padding: 12px 0;
+        margin: 0;
+    }
+}
